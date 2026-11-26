@@ -1,0 +1,29 @@
+substitutions:
+  devicename: nm22led1
+  upper_devicename: NM22LED1
+  device_friendly_name: "NM22LED1 LEDUP Bridge"
+  button_pin: GPIO0
+  blue_led_pin: GPIO2
+  blue_led_inverted: false
+
+esphome: !include ../base/device_friendly_name.yaml
+esp32: !include ../esp32/esp32dev_idf.yaml
+wifi: !include ../connection/wifi.yaml
+mqtt: !include ../connection/mqtt.yaml
+#api:
+# Enable logging
+logger: !include ../logger/verbose.yaml
+# Expose some info to HA
+text_sensor: !include ../text_sensor/wifi_info.yaml
+ota: !include ../ota/esphome.yaml
+# Track which packet variant to use
+globals: !include ../globals/ledup.yaml
+# Enable remote restart from HA
+button: !include ../button/restart.yaml
+light: !include ../light/blue_led.yaml
+output: !include ../output/blue_ledc.yaml
+# BLE
+esp32_ble_tracker: !include ../bluetooth/passive.yaml
+select: !include ../select/tree_mode.yaml
+switch: !include ../switch/tree_power.yaml
+script: !include ../script/tree_scripts.yaml

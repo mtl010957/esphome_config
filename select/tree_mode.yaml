@@ -1,0 +1,16 @@
+  - platform: template
+    name: "Tree Mode"
+    id: tree_mode
+    optimistic: true
+    options:
+      - "Steady WW"
+      - "Steady MLT"
+      - "Twinkle WW"
+      - "Slow Fade WW"
+      - "Slow Fade MLT"
+    initial_option: "Steady WW"
+    on_value:
+      - script.execute:
+          id: send_mode_packet
+          mode: !lambda 'return x;'
+

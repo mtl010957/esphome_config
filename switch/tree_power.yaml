@@ -1,0 +1,11 @@
+  - platform: template
+    name: "Tree Power"
+    id: tree_power
+    optimistic: true
+    turn_on_action:
+      - logger.log: "Turning tree ON"
+      - script.execute: send_power_toggle
+    turn_off_action:
+      - logger.log: "Turning tree OFF"
+      - script.execute: send_power_toggle
+

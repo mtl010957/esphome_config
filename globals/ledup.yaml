@@ -1,0 +1,13 @@
+  - id: power_packet_index
+    type: int
+    restore_value: no
+    initial_value: '0'
+  - id: mode_packet_index
+    type: int
+    restore_value: no
+    initial_value: '0'
+  - id: ble_advertising
+    type: bool
+    restore_value: no
+    initial_value: 'false'
+
